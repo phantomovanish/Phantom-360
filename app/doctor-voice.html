@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doctor Voice — consent-first prototype</title>
+<style>
+  body { font-family: Georgia, "Times New Roman", serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; background: #F5F2E9; color: #141414; line-height: 1.5; }
+  h1 { font-size: 2rem; border-bottom: 4px double #141414; padding-bottom: .4rem; }
+  h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid #999; padding-bottom: .2rem; }
+  .banner { background: #894921; color: #fff; padding: .8rem 1rem; margin: 1rem 0; }
+  .banner strong { letter-spacing: .04em; }
+  label { display: block; margin: .5rem 0; }
+  button { font: inherit; padding: .5rem 1rem; margin: .4rem .4rem .4rem 0; background: #224469; color: #fff; border: 0; cursor: pointer; }
+  button:disabled { background: #A9B0B7; cursor: not-allowed; }
+  button.stop { background: #894921; }
+  #timer { font-family: "Courier New", monospace; font-size: 1.3rem; margin-left: .6rem; }
+  .rec { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: #CE6F33; margin-right: .4rem; vertical-align: middle; }
+  textarea { width: 100%; font: inherit; padding: .5rem; box-sizing: border-box; }
+  .check { margin: .3rem 0 .3rem 1rem; }
+  .note { font-size: .85rem; color: #46505A; }
+</style>
+</head>
+<body>
+<h1>Doctor Voice</h1>
+<p class="banner"><strong>CONSENT FIRST.</strong> No consent, no recording. This page is a local prototype: nothing leaves your browser. In California, recording a confidential communication without both parties' consent is a crime (Penal Code 632).</p>
+
+<h2>1. Consent</h2>
+<label><input type="checkbox" id="patientConsent"> I am the patient (or the patient's authorized representative) and I consent to this recording.</label>
+<label><input type="checkbox" id="doctorConsent"> The doctor has consented to this recording — said aloud on the record and confirmed here.</label>
+
+<h2>2. Record</h2>
+<button id="rec" disabled>Start recording</button>
+<button id="stop" class="stop" disabled>Stop</button>
+<span id="timer">00:00</span> <span id="state" class="note"></span>
+<audio id="playback" controls style="display:block;width:100%;margin-top:.8rem"></audio>
+
+<h2>3. Documentation checklist</h2>
+<div id="checks">
+  <label class="check"><input type="checkbox" data-item="history"> History taken and summarized</label>
+  <label class="check"><input type="checkbox" data-item="differential"> Differential diagnosis listed</label>
+  <label class="check"><input type="checkbox" data-item="tests"> Tests ordered and explained</label>
+  <label class="check"><input type="checkbox" data-item="meds"> Medication changes explained</label>
+  <label class="check"><input type="checkbox" data-item="followup"> Follow-up plan named</label>
+  <label class="check"><input type="checkbox" data-item="questions"> Patient questions answered</label>
+  <label class="check"><input type="checkbox" data-item="consent"> Treatment consent documented</label>
+</div>
+
+<h2>4. Notes</h2>
+<textarea id="notes" rows="6" placeholder="What was said, what was decided, what was left open."></textarea>
+
+<h2>5. Export</h2>
+<button id="export">Export JSON packet</button>
+<p class="note">The export contains the consent state, the checklist, the notes, the recording duration, and the date. The audio stays in this browser tab; download it from the player if you need it.</p>
+
+<script>
+(function () {
+  var patient = document.getElementById('patientConsent');
+  var doctor = document.getElementById('doctorConsent');
+  var recBtn = document.getElementById('rec');
+  var stopBtn = document.getElementById('stop');
+  var timerEl = document.getElementById('timer');
+  var stateEl = document.getElementById('state');
+  var playback = document.getElementById('playback');
+  var notes = document.getElementById('notes');
+  var mediaRecorder = null, chunks = [], startedAt = null, tick = null;
+
+  function consents() { return patient.checked && doctor.checked; }
+  function refresh() { recBtn.disabled = !consents() || !!mediaRecorder; }
+  patient.addEventListener('change', refresh);
+  doctor.addEventListener('change', refresh);
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(ms) {
+    var s = Math.floor(ms / 1000);
+    return pad(Math.floor(s / 60)) + ':' + pad(s % 60);
+  }
+
+  recBtn.addEventListener('click', function () {
+    if (!consents()) { return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      mediaRecorder = new MediaRecorder(stream);
+      chunks = [];
+      mediaRecorder.ondataavailable = function (e) { if (e.data.size) { chunks.push(e.data); } };
+      mediaRecorder.onstop = function () {
+        var blob = new Blob(chunks, { type: 'audio/webm' });
+        playback.src = URL.createObjectURL(blob);
+        stream.getTracks().forEach(function (t) { t.stop(); });
+      };
+      mediaRecorder.start();
+      startedAt = Date.now();
+      stateEl.textContent = 'recording — both consents on record';
+      tick = setInterval(function () { timerEl.textContent = fmt(Date.now() - startedAt); }, 500);
+      stopBtn.disabled = false;
+      recBtn.disabled = true;
+    }).catch(function (err) {
+      stateEl.textContent = 'microphone unavailable: ' + err.message;
+    });
+  });
+
+  stopBtn.addEventListener('click', function () {
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      mediaRecorder.stop();
+      mediaRecorder = null;
+    }
+    clearInterval(tick);
+    stopBtn.disabled = true;
+    stateEl.textContent = 'stopped — the doctor may stop the recording at any time';
+    recBtn.disabled = !consents();
+  });
+
+  document.getElementById('export').addEventListener('click', function () {
+    var items = {};
+    document.querySelectorAll('#checks input').forEach(function (c) { items[c.dataset.item] = c.checked; });
+    var packet = {
+      app: 'Doctor Voice prototype',
+      version: '0.1',
+      exported: new Date().toISOString(),
+      consents: { patient: patient.checked, doctor: doctor.checked },
+      duration_seconds: startedAt ? Math.round((Date.now() - startedAt) / 1000) : 0,
+      checklist: items,
+      notes: notes.value,
+      audio: 'local only — download from the player if needed'
+    };
+    var blob = new Blob([JSON.stringify(packet, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'doctor-voice-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+  });
+})();
+</script>
+</body>
+</html>

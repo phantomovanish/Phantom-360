@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it as below."
+authors:
+  - family-names: Griffin
+    given-names: Stephen M.
+    alias: Phantom.O.Vanish
+    orcid: https://orcid.org/0009-0005-8386-3999
+title: "Phantom-360: The 360 Picture"
+version: 0.1.0
+date-released: 2026-12-02
+url: "https://github.com/phantomovanish/Phantom-360"
+license: CC-BY-4.0
