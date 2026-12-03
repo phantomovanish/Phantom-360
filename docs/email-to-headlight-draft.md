@@ -16,12 +16,12 @@ My name is Stephen M. Griffin (Phantom O'Vanish). I keep an open record of field
 
 - Field Observation (FO) and Scientific Operation (SO) templates, numbered `FO-YYYY-NNN` and `SO-YYYY-NNN`; the running Ledger, with House Rule 11 (every correction kept beside what it corrects) and the HAT shelves (Established, Derived, Postulated, Candidate, Open, Faith, Metaphor, Humor, Rule, Superseded, Withdrawn).
 - The phrasebook — seventeen working rules, from "Field first, formula second" to "Cross-sections of society: give us eight things and we will tell you one tale."
-- The Phantom IQ Challenge framework ([`docs/Phantom-IQ-Challenge.md`](https://github.com/phantomovanish/UFO-USO/blob/main/docs/Phantom-IQ-Challenge.md), in the UFO-USO repository): nine cognitive dimensions, two dimensions named but not yet scored (charisma/command, data on the fly), four operational indices (novel prediction, ethical calibration, persistence, wisdom), Rule 8 — the norm year is declared — and the silo model.
+- The Phantom IQ Challenge framework ([`UFO-USO/docs/Phantom-IQ-Challenge.md`](https://github.com/phantomovanish/UFO-USO/blob/main/docs/Phantom-IQ-Challenge.md)): nine cognitive dimensions, two dimensions named but not yet scored (charisma/command, data on the fly), four operational indices (novel prediction, ethical calibration, persistence, wisdom), Rule 8 — the norm year is declared — and the silo model.
 - FO-1973-001 — the first field observation, a USO sighting off Dunk Island, December 1973, shelved Open and awaiting the observer's full account.
 
 **The 360 picture — <https://github.com/phantomovanish/Phantom-360>**
 
-- The five-slide deck "The Phantom IQ Challenge v0.2" (`deck/Phantom-IQ-Challenge-v0.2.pdf`), the food-for-thought packet, the standing invitation to AI, and the consent-first Doctor Voice design and prototype.
+- The five-slide deck "The Phantom IQ Challenge v0.2" ([`deck/Phantom-IQ-Challenge-v0.2.pdf`](https://github.com/phantomovanish/Phantom-360/blob/main/deck/Phantom-IQ-Challenge-v0.2.pdf)), the food-for-thought packet, the standing invitation to AI, and the consent-first Doctor Voice design and prototype.
 - The README manifesto: open, transparent, no fear; all opinions welcome, no one excluded.
 
 **How to read the record without a browser.** Every text file has a raw-text address that an AI can fetch directly — the phrasebook, for example, at <https://raw.githubusercontent.com/phantomovanish/UFO-USO/main/docs/Phrasebook.md>. The commit history is the audit trail: each change carries its hash, and every correction is kept beside the claim it corrects, never overwritten (House Rule 11).

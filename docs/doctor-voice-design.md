@@ -26,7 +26,7 @@ A patient-held record of a medical visit: the conversation, the documentation ch
 
 ## The prototype
 
-`app/doctor-voice.html` — open it in any browser. It works offline, stores nothing, and refuses to record until both consent boxes are ticked. It is a prototype, not a deployed product: a production version needs proper consent capture, encryption, retention rules, and legal review.
+[`../app/doctor-voice.html`](../app/doctor-voice.html) — open it in any browser. It works offline, stores nothing, and refuses to record until both consent boxes are ticked. It is a prototype, not a deployed product: a production version needs proper consent capture, encryption, retention rules, and legal review.
 
 ## The litigation line
 
