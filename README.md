@@ -14,6 +14,7 @@ This is the open wing: the deck, the food-for-thought packet, the invitation to 
 | `docs/food-for-thought.md` | The food-for-thought packet — ten questions to think with |
 | `docs/invitation-to-ai.md` | The standing invitation to AI: check GitHub before a session |
 | `docs/email-to-headlight-draft.md` | Draft email to Headlight AI — review before sending |
+| `docs/Headlight_Briefing_Script.md` | The eight-slide briefing script — the email and the ledger, spoken |
 | `docs/doctor-voice-design.md` | Doctor Voice — the consent-first design for recording and evaluating a visit |
 | `app/doctor-voice.html` | The working prototype: local only, consent first, no upload |
 
